@@ -1,10 +1,31 @@
-# Dependencias y compilados
+# Dependencias y builds
 node_modules/
 .next/
+out/
+*.tsbuildinfo
+
+# Python
 __pycache__/
 *.pyc
 .pytest_cache/
 .venv/
+venv/
 
-# Variables de entorno locales (nunca se suben secretos)
+# Secretos locales (.env.example sí se sube)
 .env
+.env.*
+!.env.example
+
+# Herramientas de asistente: skills de terceros (se reinstalan con skills-lock.json)
+.claude/
+frontend/AGENTS.md
+
+# Archivos que generan las extensiones del editor
+.github/modernize/
+.vscode/
+.idea/
+
+# Sistema operativo y logs
+.DS_Store
+Thumbs.db
+*.log

@@ -169,4 +169,4 @@ No hay tests de frontend en el repositorio. El flujo completo (login, filtros, p
 
 ## Cómo trabajé
 
-Desarrollé el proyecto con Claude Code como asistente. Para revisar y pulir el frontend instalé dos skills en [.claude/skills/](.claude/skills/): Web Design Guidelines de Vercel (accesibilidad, formularios, foco, formatos) e Impeccable (jerarquía, contraste, estados y consistencia visual). Cada parte se verificó antes de darla por buena: tests de integración contra MongoDB real, prueba del flujo completo en navegador y arranque desde cero con `docker compose up`.
+Desarrollé el proyecto con Claude Code como asistente. Para revisar y pulir el frontend usé dos skills (registradas en [skills-lock.json](skills-lock.json); su código no se sube al repositorio): Web Design Guidelines de Vercel (accesibilidad, formularios, foco, formatos) e Impeccable (jerarquía, contraste, estados y consistencia visual). Cada parte se verificó antes de darla por buena: tests de integración contra MongoDB real, prueba del flujo completo en navegador y arranque desde cero con `docker compose up`.
