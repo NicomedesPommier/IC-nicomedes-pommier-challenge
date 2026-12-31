@@ -1,0 +1,9 @@
+fastapi==0.170.8
+uvicorn[standard]==0.58.0
+pymongo==4.20.3
+pyjwt==2.15.1
+argon2-cffi==25.1.0
+# Solo para los tests de integración
+pytest==9.2.0
+pytest-asyncio==1.5.0
+httpx==0.29.0

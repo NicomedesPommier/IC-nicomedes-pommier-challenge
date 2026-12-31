@@ -1,0 +1,71 @@
+// Mensajes al usuario: cargando, vacío, éxito, error y esqueleto de carga.
+@use '../base/variables' as *;
+
+.loader,
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: $gap * 2.5 $gap;
+  color: $color-muted;
+  text-align: center;
+}
+
+// Círculo que gira mientras se cargan datos
+.loader__spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid $color-border;
+  border-top-color: $color-primary;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// message-box: caja de aviso con fondo suave del color indicado
+@mixin message-box($color) {
+  margin: $gap;
+  padding: 10px 14px;
+  border: 1px solid rgba($color, 0.25);
+  border-radius: $radius-small;
+  background: rgba($color, 0.06);
+  color: $color;
+  font-weight: 500;
+}
+
+.error-message {
+  @include message-box($color-rejected);
+}
+
+// Aviso de éxito. Vacío no ocupa espacio (el elemento siempre está en la página)
+.notice {
+  @include message-box($color-approved);
+
+  &:empty {
+    display: none;
+  }
+}
+
+// Esqueleto: filas grises que laten mientras llega la primera página de la tabla
+.skeleton {
+  &__row {
+    display: block;
+    height: 61px;
+    border-bottom: 1px solid $color-border;
+    background: linear-gradient($color-border, $color-border) $gap * 1.25 center / 60% 12px no-repeat;
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}

@@ -1,0 +1,112 @@
+// Botones. .btn es la base; los modificadores (--primary, --approve...) cambian el color.
+@use 'sass:color';
+@use '../base/variables' as *;
+
+// soft-button: botón de fondo suave que se rellena con su color al pasar el mouse
+@mixin soft-button($color) {
+  background: rgba($color, 0.1);
+  color: $color;
+
+  &:hover:not(:disabled) {
+    background: $color;
+    color: #fff;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: $radius-small;
+  font: inherit;
+  font-size: $font-sm;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background $duration, color $duration, border-color $duration, transform $duration;
+
+  // Al presionar, el botón se hunde apenas: confirma el clic
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  // Apagado: botón deshabilitado, o enlace sin destino (--disabled)
+  &:disabled,
+  &--disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  // En pantallas táctiles el botón crece hasta el mínimo cómodo para un dedo
+  @media (pointer: coarse) {
+    min-height: 44px;
+  }
+
+  // Botón principal (login)
+  &--primary {
+    background: $color-primary;
+    color: #fff;
+
+    &:hover:not(:disabled) {
+      background: color.adjust($color-primary, $lightness: -8%);
+    }
+  }
+
+  // Botón más alto, para formularios
+  &--large {
+    min-height: 42px;
+    font-size: $font-base;
+  }
+
+  &--approve { @include soft-button($color-approved); }
+  &--reject { @include soft-button($color-rejected); }
+
+  // Botón secundario con borde (también se usa en enlaces: por eso quita el subrayado)
+  &--ghost {
+    background: $color-surface;
+    border-color: $color-border;
+    color: $color-text;
+
+    &:hover:not(:disabled):not(.btn--disabled) {
+      border-color: $color-muted;
+      background: $color-subtle;
+      text-decoration: none;
+    }
+  }
+
+  // Botón para fondos oscuros (cabecera)
+  &--dark {
+    background: rgba(#fff, 0.08);
+    border-color: rgba(#fff, 0.2);
+    color: #fff;
+
+    &:hover {
+      background: rgba(#fff, 0.18);
+    }
+  }
+
+  // Botón con aspecto de enlace
+  &--link {
+    min-height: 0;
+    padding: 0;
+    background: none;
+    color: $color-text;
+    font-size: inherit;
+
+    &:hover {
+      color: $color-primary;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
+// Grupo Aprobar / Rechazar
+.status-actions {
+  display: flex;
+  gap: 8px;
+}

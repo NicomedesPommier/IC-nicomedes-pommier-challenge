@@ -1,0 +1,44 @@
+# Levanta todo con: docker compose up --build
+# Frontend: http://localhost:3000 | API (Swagger): http://localhost:8000/docs
+services:
+  # Base de datos. No publica puerto: solo el backend habla con ella.
+  mongo:
+    image: mongo:8
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # API. Al arrancar corre el seed (solo la primera vez) y luego sirve en el 8000.
+  backend:
+    build: ./backend
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      MONGO_DB: challenge
+      # Valor solo para desarrollo local: en producción se define JWT_SECRET en el entorno
+      JWT_SECRET: ${JWT_SECRET:-solo-para-desarrollo-local-cambiar-en-produccion}
+    ports:
+      - "8000:8000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Web. Reenvía /api/* al backend, así el navegador solo habla con un origen.
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  mongo_data:

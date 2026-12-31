@@ -1,0 +1,70 @@
+// Campos de formulario (login y filtros).
+@use '../base/variables' as *;
+
+// Etiqueta con su input o select debajo
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: $font-xs;
+  font-weight: 600;
+  color: $color-muted;
+
+  input,
+  select,
+  textarea {
+    min-height: 38px;
+    padding: 8px 10px;
+    border: 1px solid $color-border;
+    border-radius: $radius-small;
+    // Fondo y color explícitos: el select nativo no los hereda en todos los sistemas
+    background-color: $color-surface;
+    color: $color-text;
+    font: inherit;
+    font-size: $font-base;
+    font-weight: 400;
+    transition: border-color $duration;
+
+    &:hover {
+      border-color: $color-muted;
+    }
+
+    // Con el foco del teclado, el borde toma el color de marca junto al anillo de foco
+    &:focus-visible {
+      border-color: $color-primary;
+    }
+  }
+}
+
+// Área de texto: solo se puede estirar hacia abajo
+textarea {
+  resize: vertical;
+}
+
+// Barra de filtros del listado: los campos y el botón quedan alineados abajo
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+
+  .btn {
+    min-height: 38px;
+  }
+
+  select {
+    width: 240px;
+    max-width: 100%;
+  }
+
+  // En pantallas angostas cada filtro ocupa todo el ancho
+  @media (max-width: 600px) {
+    width: 100%;
+
+    .field,
+    select,
+    .btn {
+      width: 100%;
+    }
+  }
+}

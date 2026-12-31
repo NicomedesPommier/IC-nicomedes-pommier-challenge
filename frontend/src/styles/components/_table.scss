@@ -1,0 +1,78 @@
+// Tabla del listado de documentos.
+@use '../base/variables' as *;
+
+// Contenedor: permite desplazar la tabla hacia los lados en pantallas angostas
+.table-wrapper {
+  overflow-x: auto;
+  transition: opacity $duration;
+
+  // Mientras se piden datos nuevos, la tabla anterior se ve atenuada
+  &--loading {
+    opacity: 0.5;
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 12px $gap * 1.25;
+    border-bottom: 1px solid $color-border;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  // Títulos de columna
+  th {
+    background: $color-subtle;
+    color: $color-muted;
+    font-size: $font-xs;
+    font-weight: 600;
+  }
+
+  tbody tr {
+    transition: background $duration;
+
+    &:hover {
+      background: $color-subtle;
+    }
+  }
+
+  // Enlace del folio al detalle. Tiene forma de pastilla:
+  // al pasar el mouse se rellena con el color de marca
+  &__folio {
+    display: inline-block;
+    margin-left: -10px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    transition: background $duration, color $duration;
+
+    &:hover {
+      background: $color-primary;
+      color: #fff;
+      text-decoration: none;
+    }
+  }
+
+  // Celdas con números o fechas: dígitos del mismo ancho para que queden alineados
+  &__number {
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Celda del subcontratista: nombre arriba, RUT abajo
+  &__name {
+    display: block;
+    font-weight: 600;
+  }
+
+  &__rut {
+    display: block;
+    color: $color-muted;
+    font-size: $font-xs;
+    font-variant-numeric: tabular-nums;
+  }
+}

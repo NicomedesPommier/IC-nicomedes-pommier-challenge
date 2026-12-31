@@ -1,0 +1,16 @@
+// Punto de entrada de los estilos: solo importa las piezas, en orden.
+// base: variables y estilos generales | components: piezas reutilizables | pages: cada página
+@use 'base/reset';
+@use 'base/accessibility';
+@use 'components/buttons';
+@use 'components/badges';
+@use 'components/forms';
+@use 'components/feedback';
+@use 'components/header';
+@use 'components/panel';
+@use 'components/summary';
+@use 'components/table';
+@use 'components/pagination';
+@use 'pages/login';
+@use 'pages/home';
+@use 'pages/detail';

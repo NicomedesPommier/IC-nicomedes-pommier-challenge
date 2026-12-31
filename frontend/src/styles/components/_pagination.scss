@@ -1,0 +1,25 @@
+// Paginación del listado: rango mostrado a la izquierda, botones a la derecha.
+@use '../base/variables' as *;
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px $gap * 1.25;
+  color: $color-muted;
+  font-size: $font-sm;
+  font-variant-numeric: tabular-nums;
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__info {
+    color: $color-text;
+    font-weight: 600;
+  }
+}

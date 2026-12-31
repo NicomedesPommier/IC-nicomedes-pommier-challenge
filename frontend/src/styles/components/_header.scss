@@ -1,0 +1,86 @@
+// Cabecera oscura con la marca y los datos del usuario.
+@use '../base/variables' as *;
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px $gap;
+  padding: 12px $gap * 1.5;
+  background: $color-dark;
+  color: #fff;
+
+  // Sobre el fondo oscuro el anillo de foco es blanco para que se vea
+  :focus-visible {
+    outline-color: #fff;
+  }
+
+  // Logo + nombre de la app
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__logo {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: $color-primary;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: $font-md;
+    line-height: 1.2;
+  }
+
+  &__subtitle {
+    margin: 0;
+    color: rgba(#fff, 0.7);
+    font-size: $font-xs;
+  }
+
+  // Avatar, nombre, rol y botón de salir. min-width: 0 permite cortar un correo largo
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  // Círculo con la inicial del usuario
+  &__avatar {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(#fff, 0.14);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  // Nombre arriba, correo abajo
+  &__identity {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+  }
+
+  &__name {
+    @include truncate;
+    font-weight: 600;
+  }
+
+  &__email {
+    @include truncate;
+    color: rgba(#fff, 0.7);
+    font-size: $font-xs;
+  }
+}

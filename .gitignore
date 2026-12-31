@@ -1,0 +1,10 @@
+# Dependencias y compilados
+node_modules/
+.next/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Variables de entorno locales (nunca se suben secretos)
+.env

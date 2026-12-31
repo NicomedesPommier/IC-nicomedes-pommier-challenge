@@ -1,0 +1,104 @@
+// Página de login: panel de marca a la izquierda y formulario a la derecha.
+@use '../base/variables' as *;
+
+.login-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+
+  // En pantallas angostas la marca pasa arriba y el formulario abajo
+  @media (max-width: 800px) {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  // Panel de marca: mismo fondo oscuro que la cabecera de la app
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: $gap;
+    padding: 8vw;
+    background: $color-dark;
+    color: #fff;
+
+    // En pantallas angostas queda como una franja: logo y nombre en una línea
+    @media (max-width: 800px) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      padding: $gap $gap * 1.5;
+    }
+  }
+
+  &__logo {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: $color-primary;
+
+    @media (max-width: 800px) {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
+
+    @media (max-width: 800px) {
+      font-size: $font-md;
+    }
+  }
+
+  // Texto de apoyo: ancho cómodo de lectura. En pantallas angostas se oculta
+  &__text {
+    max-width: 42ch;
+    margin: 0;
+    color: rgba(#fff, 0.78);
+    font-size: $font-md;
+
+    @media (max-width: 800px) {
+      display: none;
+    }
+  }
+
+  // Panel del formulario
+  &__panel {
+    display: grid;
+    place-items: center;
+    padding: $gap * 1.5;
+  }
+}
+
+.login-form {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+  width: 100%;
+  max-width: 380px;
+  padding: $gap * 2;
+
+  &__title {
+    margin: 0;
+    font-size: $font-lg;
+  }
+
+  &__subtitle {
+    margin: 4px 0 0;
+    color: $color-muted;
+  }
+
+  .error-message {
+    margin: 0;
+  }
+}

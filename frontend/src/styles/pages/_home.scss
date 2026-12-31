@@ -1,0 +1,13 @@
+// Contenedor central de las páginas privadas (Home y detalle).
+@use '../base/variables' as *;
+
+.container {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: $gap * 1.5;
+
+  // En pantallas angostas se reduce el margen lateral
+  @media (max-width: 600px) {
+    padding: $gap;
+  }
+}

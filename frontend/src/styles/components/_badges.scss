@@ -1,0 +1,44 @@
+// Etiquetas de estado y de rol.
+@use '../base/variables' as *;
+
+// $status-colors: color de cada estado del documento
+$status-colors: (
+  'pending': $color-pending,
+  'approved': $color-approved,
+  'rejected': $color-rejected,
+  'expired': $color-expired,
+);
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: $font-xs;
+  font-weight: 600;
+  white-space: nowrap;
+
+  // Genera .badge--pending, .badge--approved, etc.: fondo suave, texto y punto del color
+  @each $status, $color in $status-colors {
+    &--#{$status} {
+      background: rgba($color, 0.1);
+      color: $color;
+
+      // Punto de color antes del texto
+      &::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+    }
+  }
+
+  // Rol del usuario (va sobre la cabecera oscura)
+  &--role {
+    background: rgba(#fff, 0.14);
+    color: #fff;
+  }
+}

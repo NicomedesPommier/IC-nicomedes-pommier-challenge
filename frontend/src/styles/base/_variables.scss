@@ -1,0 +1,47 @@
+// Variables compartidas por todos los estilos.
+
+// Colores generales
+$color-bg: #f3f5f9;        // fondo de la página
+$color-surface: #ffffff;   // fondo de tarjetas y tablas
+$color-subtle: #f8fafc;    // fondo secundario (cabecera de tabla, pie de tarjeta)
+$color-text: #0f172a;      // texto principal
+$color-muted: #55627a;     // texto secundario (contraste 6:1 sobre blanco)
+$color-border: #dbe2ea;    // bordes
+$color-primary: #4338ca;   // color de marca (acciones principales, enlaces y foco)
+$color-dark: #0f172a;      // fondo oscuro (cabecera y panel del login)
+
+// Colores por estado del documento (todos pasan 4.5:1 sobre su fondo suave)
+$color-pending: #92400e;
+$color-approved: #166534;
+$color-rejected: #b91c1c;
+$color-expired: #475569;
+
+// Escala de tamaños de letra (cada paso es ~1.15 a 1.2 veces el anterior)
+$font-xs: 12px;            // etiquetas y datos secundarios
+$font-sm: 13px;            // botones y textos de apoyo
+$font-base: 14px;          // texto normal
+$font-md: 16px;            // títulos de tarjeta
+$font-lg: 20px;            // títulos de página
+$font-xl: 24px;            // cifras del resumen
+
+// Medidas
+$radius: 12px;             // redondeo de tarjetas
+$radius-small: 8px;        // redondeo de botones y campos
+$gap: 16px;                // separación base entre elementos
+$max-width: 1240px;        // ancho máximo del contenido
+$duration: 0.15s;          // duración de las transiciones
+
+// card: aspecto común de todas las tarjetas. La elevación se marca solo con el borde
+// (sin sombra): una sola señal de profundidad se ve más limpia que dos.
+@mixin card {
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  background: $color-surface;
+}
+
+// truncate: corta con puntos suspensivos el texto que no cabe en una línea
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

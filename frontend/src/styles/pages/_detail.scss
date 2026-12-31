@@ -1,0 +1,148 @@
+// Página de detalle de un documento.
+@use '../base/variables' as *;
+
+// $detail-width: ancho máximo de la ficha y de todo lo que se alinea con ella
+$detail-width: 760px;
+
+// Barra superior: "Volver al listado" a la izquierda, Anterior / Siguiente a la derecha
+.detail-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: $detail-width;
+  margin-bottom: $gap;
+}
+
+// Enlace para volver al listado
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+
+// Botones para pasar al folio anterior o siguiente
+.document-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  &__hint {
+    margin-right: 4px;
+    color: $color-muted;
+    font-size: $font-xs;
+  }
+}
+
+// Avisos del detalle: mismo ancho que la ficha y sin margen lateral
+.container > .notice,
+.container > .error-message {
+  max-width: $detail-width;
+  margin: 0 0 $gap;
+}
+
+.detail {
+  @include card;
+  max-width: $detail-width;
+  overflow: hidden;
+  transition: opacity $duration;
+
+  // Mientras se guarda un cambio o se carga otro folio, la ficha se atenúa
+  &--busy {
+    opacity: 0.6;
+  }
+
+  // Título a la izquierda, estado a la derecha
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px $gap;
+    padding: $gap * 1.25 $gap * 1.5;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: $font-lg;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Datos del documento en dos columnas (una en pantallas angostas)
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $gap * 1.25;
+    margin: 0;
+    padding: $gap * 1.5;
+
+    @media (max-width: 600px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // Un dato: título pequeño arriba y valor abajo. Un valor largo salta de línea
+  &__item {
+    min-width: 0;
+
+    dt {
+      color: $color-muted;
+      font-size: $font-xs;
+      font-weight: 600;
+    }
+
+    dd {
+      margin: 2px 0 0;
+      font-size: $font-base;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    // Dato largo (el comentario): ocupa las dos columnas y respeta los saltos de línea
+    &--wide {
+      grid-column: 1 / -1;
+
+      dd {
+        font-weight: 400;
+        white-space: pre-wrap;
+      }
+    }
+  }
+
+  // Pie: formulario de revisión (o la explicación de por qué no se puede revisar)
+  &__footer {
+    padding: $gap $gap * 1.5;
+    border-top: 1px solid $color-border;
+    background: $color-subtle;
+  }
+
+  &__hint {
+    margin: 0;
+    color: $color-muted;
+    font-size: $font-sm;
+  }
+}
+
+// Formulario de revisión: comentario arriba; debajo, ayuda a la izquierda y botones a la derecha
+.review-form {
+  display: grid;
+  gap: 12px;
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__hint {
+    color: $color-muted;
+    font-size: $font-xs;
+    font-variant-numeric: tabular-nums;
+  }
+}
